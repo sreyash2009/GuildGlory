@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f1e">
+<title>GuildOps — Scheduled Bulk Leave</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2d;--panel2:#0c1425;--line:#24334d;--muted:#91a2bf;--text:#edf4ff;--blue:#6ca8ff;--green:#43d6a0;--red:#ff7185;--amber:#f4bd62}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#172c50 0,transparent 36%),radial-gradient(ellipse at 95% 20%,#1c2448 0,transparent 30%),var(--bg);font:14px/1.55 Inter,system-ui,"Noto Sans Bengali",sans-serif;color:var(--text);padding:24px}
+main{max-width:1040px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#4389ee,#7258dc);font-size:21px;font-weight:900;box-shadow:0 8px 28px #477be044}.brand h1{font-size:19px;letter-spacing:.3px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.live{display:flex;align-items:center;gap:8px;color:#b7c6df;font-size:12px;border:1px solid var(--line);background:#101a2dbb;border-radius:30px;padding:7px 11px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.hero{border:1px solid #2b4265;border-radius:20px;padding:22px;background:linear-gradient(120deg,#172b4b,#111a31 65%,#211d43);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #6ca8ff22;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 25px #6ca8ff09,0 0 0 55px #6ca8ff06}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#8fbaff;font-weight:800}.hero h2{font-size:25px;margin:6px 0}.hero p{max-width:650px;color:#aabbd5;margin:0}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:15px;margin-top:15px}.card{background:linear-gradient(160deg,#121e33,#0e1729);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 12px 34px #0002}.card h3{font-size:14px;margin:0 0 14px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:650;color:#cbd8ec}.hint{color:var(--muted);font-size:11px}input[type=file],input[type=number],input[type=text]{width:100%;padding:11px 12px;border:1px solid #2a3b58;border-radius:10px;background:#091222;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6ca8ff19}input[type=number]{max-width:160px}.switchrow{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;background:#0a1426;padding:13px;margin:15px 0}.switchrow b{font-size:13px}.switch{width:46px;height:26px;appearance:none;background:#3a4860;border-radius:20px;position:relative;cursor:pointer;flex:none;margin:0}.switch:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch:checked{background:#267e68}.switch:checked:before{transform:translateX(20px)}button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(110deg,#397fe5,#655ce0);color:white;font-weight:750;font:inherit;cursor:pointer;box-shadow:0 7px 20px #416fe533}button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}.secondary{background:#202e47;box-shadow:none;border:1px solid #344763}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#0a1426;border:1px solid var(--line);border-radius:13px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:4px;font-variant-numeric:tabular-nums}.stat.ok strong{color:var(--green)}.stat.bad strong{color:var(--red)}.stat.wait strong{color:var(--amber)}.progress-head{display:flex;justify-content:space-between;gap:10px;color:#b8c8df;font-size:12px;margin:18px 0 8px}.track{height:10px;background:#080f1d;border:1px solid #22324c;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#4389f3,#53d6b1);border-radius:20px;transition:width .25s}.current{margin-top:14px;background:#0a1426;border:1px solid var(--line);border-radius:12px;padding:12px}.current small{color:var(--muted)}.current b{display:block;margin-top:3px;overflow-wrap:anywhere}.log{max-height:310px;overflow:auto;display:grid;gap:8px}.entry{padding:10px 11px;border:1px solid var(--line);background:#0a1426;border-radius:10px;font-size:12px;overflow-wrap:anywhere}.entry.ok{border-left:3px solid var(--green)}.entry.bad{border-left:3px solid var(--red)}.entry.pending{border-left:3px solid var(--amber)}.entry strong{display:block;margin-bottom:3px}.empty{color:var(--muted);font-size:12px;padding:15px;text-align:center;border:1px dashed #34445e;border-radius:10px}.note{color:var(--muted);font-size:11px;line-height:1.65;margin:16px 2px}.tag{display:inline-flex;border-radius:30px;padding:4px 9px;background:#193454;color:#a9d0ff;font-size:10px;font-weight:800;letter-spacing:.5px}.statusline{color:var(--muted);font-size:12px;margin-top:10px;white-space:pre-wrap}
+@media(max-width:760px){body{padding:13px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero h2{font-size:21px}.top{align-items:flex-start}}
+/* Auto launch section */
+.al-wrap{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
+@media(max-width:900px){.al-wrap{grid-template-columns:1fr}}
+select{width:100%;padding:11px 12px;border:1px solid #2a3b58;border-radius:10px;background:#091222;color:var(--text);font:inherit;outline:none}
+select:focus{border-color:var(--blue)}
+.al-row{display:flex;gap:8px}
+.al-row>*{flex:1;min-width:0}
+.al-job{padding:12px;border:1px solid var(--line);background:#0a1426;border-radius:12px;display:grid;gap:6px;font-size:12px}
+.al-job .al-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700}
+.al-job .al-meta{color:var(--muted);font-size:11px;line-height:1.6}
+.al-job .al-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.al-job .al-actions button{padding:7px 11px;font-size:11px;border-radius:9px}
+.al-pill{font-size:10px;padding:3px 8px;border-radius:20px;border:1px solid var(--line)}
+.al-pill.on{color:#7ff0c2;border-color:#2e7d5b}
+.al-pill.off{color:#aab3c4}
+#al-msg.err{color:#ff8a8a}
+#al-msg.ok{color:#7ff0c2}
+</style>
+<style id="clean-taps">
+*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+button,.btn,.tab,.icon-btn,a,[role=button]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role=button]:focus:not(:focus-visible){outline:none!important;box-shadow:none}
+</style>
+<script id="clean-taps-js">
+(function(){
+function d(e){var t=e.target&&e.target.closest?e.target.closest("button,a,.tab,.btn,[role=button]"):null;
+if(t&&t.blur)setTimeout(function(){t.blur()},0)}
+document.addEventListener("pointerup",d,true);
+document.addEventListener("mouseup",d,true);
+})();
+</script>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">G</div><div><h1>GuildOps</h1><p>ACCOUNT AUTOMATION CONSOLE</p></div></div><div class="live"><i class="dot"></i><span id="liveState">READY</span></div></header>
+<section class="hero"><div class="eyebrow">SCHEDULED AUTOMATION</div><h2>Bulk Guild Leave</h2><p>একটি accounts.json ফাইল থেকে account-এর creation time হিসাব করে নির্ধারিত ঘণ্টা পর Leave request পাঠান। Live progress ও প্রতিটি account-এর ফলাফল এখানে দেখা যাবে।</p></section>
+<div class="layout">
+<section class="card"><h3>01 / CONFIGURATION</h3>
+<div class="field"><span id="fileInfo" class="hint">accounts.json স্বয়ংক্রিয়ভাবে লোড হচ্ছে</span></div>
+<div class="field"><label for="hours">Create হওয়ার কত ঘণ্টা পর Leave?</label><input id="hours" type="number" min="0.5" max="8760" step="0.5" value="2.5"><span class="hint">Account create হওয়ার কত ঘণ্টা পর Leave? উদাহরণ: 2.5 = 2 ঘণ্টা 30 মিনিট (Default)</span></div>
+<div class="switchrow"><div><b>Auto Leave</b><div class="hint">ON করলে eligible account স্বয়ংক্রিয়ভাবে প্রসেস হবে</div></div><input id="auto" class="switch" type="checkbox" checked aria-label="Auto Leave"></div>
+<div class="switchrow"><div><b>Auto Clear JSON</b><div class="hint">ON থাকলে Auto Leave সফল হওয়ার পর app.py-র folder-এর JSON (coupons, notices ও users বাদে) খালি হবে এবং teams/ folder-এর team ফাইলগুলো delete হবে (delete হবে না)। Leave ব্যর্থ হলে clear হবে না</div></div><input id="autoClear" class="switch" type="checkbox" checked aria-label="Auto Clear JSON"></div>
+<div class="actions"><button id="start" disabled>Start / Check Now</button><button id="stop" class="secondary" disabled>Pause</button></div>
+<div class="actions" style="display:grid;grid-template-columns:1fr 1fr;gap:9px"><button id="leaveAll" class="secondary" disabled style="width:100%">Leave All Bot From Guild</button><button id="clearNow" class="secondary" style="width:100%">Clear JSON Now</button></div>
+<div id="configStatus" class="statusline">প্রথমে JSON ফাইল নির্বাচন করুন।</div>
+</section>
+<section class="card"><h3>02 / LIVE OVERVIEW</h3>
+<div class="stats">
+<div class="stat"><span>TOTAL</span><strong id="total">0</strong></div>
+<div class="stat ok"><span>SUCCESS</span><strong id="success">0</strong></div>
+<div class="stat bad"><span>FAILED</span><strong id="failed">0</strong></div>
+<div class="stat wait"><span>PENDING</span><strong id="pending">0</strong></div>
+</div>
+<div class="progress-head"><span id="progressLabel">Overall progress</span><b id="percent">0%</b></div><div class="track"><div class="fill" id="bar"></div></div>
+<div class="current"><small>CURRENT ACCOUNT</small><b id="current">Waiting for task…</b><small id="currentMeta">No active request</small></div>
+<div class="statusline" id="runStatus">Scheduler idle.</div>
+</section>
+</div>
+<section class="card" style="margin-top:15px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px"><h3 style="margin:0">03 / ACTIVITY LOG</h3><span class="tag" id="logCount">0 EVENTS</span></div><div class="log" id="log"><div class="empty">এখনও কোনো request পাঠানো হয়নি।</div></div></section>
+<p class="note">নোট: Auto Leave চালাতে পেজটি খোলা ও ডিভাইস অনলাইনে থাকতে হবে। ব্রাউজার/ট্যাব বন্ধ হলে বা ফোনের ব্যাকগ্রাউন্ডে পেজ বন্ধ হয়ে গেলে scheduler চলবে না। date_created-কে Bangladesh local time (UTC+6) হিসেবে ধরা হয়েছে। API CORS request ব্লক করলে browser থেকে request ব্যর্থ হতে পারে। Password/token কাউকে শেয়ার করবেন না; নিজের বা অনুমোদিত account-ই ব্যবহার করুন।</p>
+</main>
+<div class="al-wrap">
+<section class="card">
+<h3>03 / AUTO LAUNCH · NEW / EDIT</h3>
+<input type="hidden" id="al-id">
+<div class="field"><label for="al-clan">Clan ID</label><input id="al-clan" type="text" inputmode="numeric" placeholder="Clan ID লিখুন"></div>
+<div class="field"><label for="al-region">Region</label>
+<select id="al-region">
+<option value="BD" selected>BD - Bangladesh</option>
+<option value="IND">IND - India</option>
+<option value="ID">ID - Indonesia</option>
+<option value="ME">ME - Middle East</option>
+<option value="PK">PK - Pakistan</option>
+<option value="VN">VN - Vietnam</option>
+<option value="TH">TH - Thailand</option>
+<option value="BR">BR - Brazil</option>
+<option value="NA">NA - North America</option>
+</select></div>
+<div class="field"><label for="al-interval">Every (সময় অন্তর)</label>
+<select id="al-interval">
+<option value="1">1 ঘণ্টা</option>
+<option value="2">2 ঘণ্টা</option>
+<option value="3" selected>3 ঘণ্টা</option>
+<option value="4">4 ঘণ্টা</option>
+<option value="6">6 ঘণ্টা</option>
+<option value="8">8 ঘণ্টা</option>
+<option value="12">12 ঘণ্টা</option>
+<option value="24">24 ঘণ্টা</option>
+<option value="custom">Custom</option>
+</select>
+<div id="al-int-custom-wrap" style="display:none;margin-top:8px"><input id="al-interval-custom" type="number" min="0.25" max="168" step="0.25" value="3" placeholder="ঘণ্টা"></div></div>
+<div class="field"><label for="al-preset">Squad Size</label>
+<select id="al-preset">
+<option value="1">1 Bot</option>
+<option value="2">2 Bots</option>
+<option value="3">3 Bots</option>
+<option value="4" selected>4 Bots (Full Squad)</option>
+<option value="custom">Custom</option>
+</select>
+<div id="al-custom-wrap" style="display:none;margin-top:8px"><div class="al-row">
+<input id="al-qty" type="number" min="1" max="52" value="4">
+<select id="al-mode"><option value="bot" selected>Bot</option><option value="squad">Squad</option></select>
+</div></div></div>
+<span id="al-plan" class="hint"></span>
+<div class="actions"><button id="al-save" type="button">Add Auto Launch</button><button id="al-cancel" type="button" class="secondary" style="display:none">Cancel</button></div>
+<div id="al-msg" class="hint"></div>
+<p class="note">Auto Launch server-এ চলে, তাই browser বন্ধ থাকলেও চলবে। প্রথম run হবে নির্ধারিত সময় পার হওয়ার পর। Edit করলে পরের run নতুন সময় থেকে গোনা হবে। Auto Clear চালু থাকলে এই squad-এর team file-ও মুছে যেতে পারে।</p>
+</section>
+<section class="card">
+<h3>AUTO LAUNCH LIST</h3>
+<div id="al-list" class="log"><div class="empty">কোনো auto launch নেই।</div></div>
+</section>
+</div>
+
+<script>
+const API="https://acsedupro.vercel.app/dashboard/action";
+const $=id=>document.getElementById(id);
+let accounts=[],timer=null,busy=false,paused=false,results=new Map(),queue=[];
+function createdAt(a){const raw=a.date_created;if(typeof raw!=="string")return null;const m=raw.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/);if(!m)return null;return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-6,+m[5],+m[6]);}
+function eligible(a){const t=createdAt(a),h=Number($("hours").value);return t!==null&&Number.isFinite(h)&&h>0&&Date.now()>=t+h*3600000;}
+function valid(a){return a&&a.uid&&a.password&&a.region&&createdAt(a)!==null;}
+function counts(){const total=accounts.length,success=[...results.values()].filter(x=>x==="success").length,failed=[...results.values()].filter(x=>x==="failed").length,pending=Math.max(0,total-success-failed);return{total,success,failed,pending,done:success+failed};}
+function render(){const c=counts();$("total").textContent=c.total;$("success").textContent=c.success;$("failed").textContent=c.failed;$("pending").textContent=c.pending;const pct=c.total?Math.round(c.done/c.total*100):0;$("percent").textContent=pct+"%";$("bar").style.width=pct+"%";$("progressLabel").textContent=`Processed ${c.done} of ${c.total}`;$("logCount").textContent=$("log").children.length+" EVENTS";$("start").disabled=!accounts.length||busy;$("leaveAll").disabled=!accounts.length||busy;$("stop").disabled=!busy;}
+function addLog(kind,title,detail){const el=document.createElement("div");el.className="entry "+kind;const strong=document.createElement("strong");strong.textContent=title;const span=document.createElement("span");span.textContent=detail;el.append(strong,span);if($("log").querySelector(".empty"))$("log").innerHTML="";$("log").prepend(el);render();}
+async function clearJson(){try{const r=await fetch("/api/gm/clear-json",{method:"POST"});const d=await r.json();const names=(d.cleared||[]).join(", ");addLog(d.ok?"ok":"bad",d.ok?"JSON CLEARED":"JSON CLEAR ERROR",names+(d.errors&&d.errors.length?" · "+d.errors.join("; "):""));}catch(e){addLog("bad","JSON CLEAR ERROR",e.message);}}
+function setCurrent(a,meta){$("current").textContent="UID "+String(a.uid);$("currentMeta").textContent=meta;}
+async function postJson(url,body){const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const raw=await res.text();let data;try{data=JSON.parse(raw)}catch{data=raw}return{http:res.status,data,success:!!(data&&typeof data==="object"&&data.success===true)};}
+async function sendLeave(a){
+const region=String(a.region).toUpperCase(),uid=String(a.uid),password=String(a.password);
+let first;
+try{first=await postJson("/api/gm/quit",{region,uid,password});}
+catch(e){first={http:0,data:"POST network error: "+e.message,success:false};}
+if(first.success) return {...first,via:"POST"};
+let second;
+try{second=await postJson("/api/gm/quit-get",{region,uid,password});}
+catch(e){second={http:0,data:"GET network error: "+e.message,success:false};}
+if(second.success) return {...second,via:"GET"};
+return {http:second.http||first.http,data:{post:first.data,get:second.data},success:false,via:"both failed"};
+}
+
+let forceAll=false;
+const RETRY_GAP_MS=10*60*1000;      // 10 minutes between tries
+const CLEAR_DEADLINE_MS=60*60*1000;   // 1 hour: auto clear if still not all successful
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function runAccount(a,idx,total,pass,maxTries){
+const id=String(a.uid);
+setCurrent(a,`Processing ${idx}/${total} · Try ${pass}/${maxTries} · Region ${String(a.region).toUpperCase()}`);
+$("runStatus").textContent=`Try ${pass}/${maxTries} · Leave request ${idx}/${total}…`;
+try{const r=await sendLeave(a);
+if(r.success){results.set(id,"success");await removeSuccess(a);addLog("ok",`SUCCESS · UID ${id}`,`HTTP ${r.http} · ${JSON.stringify(r.data)}`);}
+else{results.set(id,"failed");addLog("bad",`FAILED · UID ${id} · try ${pass}/${maxTries}`,`HTTP ${r.http} · ${typeof r.data==="string"?r.data:JSON.stringify(r.data)}`);}}
+catch(e){results.set(id,"failed");addLog("bad",`REQUEST ERROR · UID ${id} · try ${pass}/${maxTries}`,e.message);}
+render();
+}
+async function processQueue(){if(busy||paused)return;const hours=Number($("hours").value);if(!forceAll&&(!Number.isFinite(hours)||hours<=0)){$("configStatus").textContent="Hour 0-এর বেশি হতে হবে।";return;}
+queue=forceAll?accounts.filter(valid):accounts.filter(valid).filter(a=>eligible(a)&&!results.has(String(a.uid)));if(!queue.length){$("runStatus").textContent="এই মুহূর্তে নতুন eligible account নেই।";return;}
+const runStart=Date.now();
+busy=true;render();$("liveState").textContent="RUNNING";$("configStatus").textContent=`${queue.length}টি eligible account queue-তে আছে।`;
+const MAX_TRIES=5;
+for(let pass=1;pass<=MAX_TRIES;pass++){
+  const batch=pass===1?queue:queue.filter(a=>results.get(String(a.uid))==="failed");
+  if(!batch.length||paused)break;
+  if(pass>1){$("runStatus").textContent=`Retry ${pass}/${MAX_TRIES} · ${batch.length}টি failed account আবার চেষ্টা হচ্ছে…`;await sleep(RETRY_GAP_MS);if(paused)break;}
+  for(let i=0;i<batch.length;i++){if(paused)break;await runAccount(batch[i],i+1,batch.length,pass,MAX_TRIES);}
+}
+if(!paused&&$("autoClear").checked&&!queue.every(a=>results.get(String(a.uid))==="success")){
+  const wait=runStart+CLEAR_DEADLINE_MS-Date.now();
+  if(wait>0){$("runStatus").textContent=`Failed accounts আছে। ${Math.ceil(wait/60000)} মিনিট পর 1 ঘণ্টার মাথায় auto clear হবে।`;await sleep(wait);}
+}
+busy=false;$("liveState").textContent=paused?"PAUSED":"READY";$("runStatus").textContent=paused?"Paused by user.":`Batch finished. ${counts().success} success · ${counts().failed} failed.`;render();if(!paused&&$("autoClear").checked){if(queue.some(a=>results.get(String(a.uid))==="success")){$("runStatus").textContent+=" Leave সফল হয়েছে, JSON clear হচ্ছে।";await clearJson();}else{$("runStatus").textContent+=" কোনো Leave সফল হয়নি, তাই JSON clear হয়নি।";}}}
+async function leaveAllNow(){
+if(busy){$("runStatus").textContent="এখন একটি batch চলছে। শেষ হলে আবার চেষ্টা করুন।";return;}
+const valids=accounts.filter(valid);
+if(!valids.length){$("configStatus").textContent="পাঠানোর মতো কোনো account নেই।";return;}
+if(!confirm(valids.length+"টি account-এর Leave request এখনই পাঠানো হবে। নিশ্চিত?"))return;
+paused=false;forceAll=true;
+try{await processQueue();}finally{forceAll=false;}
+}
+function scheduler(){if(timer){clearInterval(timer);timer=null;}if($("auto").checked){paused=false;$("liveState").textContent="SCHEDULED";$("configStatus").textContent="Auto Leave ON · প্রতি 30 সেকেন্ডে eligible account পরীক্ষা হবে।";processQueue();timer=setInterval(processQueue,30000);}else{$("liveState").textContent="READY";$("configStatus").textContent="Auto Leave OFF.";}}
+function applyAccounts(d,name){if(!Array.isArray(d))throw Error("JSON root array হতে হবে।");accounts=d;results.clear();$("fileInfo").textContent=`${name} · ${accounts.length} accounts loaded`;const invalid=accounts.filter(a=>!valid(a)).length;$("configStatus").textContent=`${accounts.length} total · ${accounts.length-invalid} valid · ${invalid} invalid/missing date_created`;$("log").innerHTML='<div class="empty">এখনও কোনো request পাঠানো হয়নি।</div>';render();if($("auto").checked)scheduler();}
+async function removeSuccess(a){try{const r=await fetch("/api/gm/remove-account",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:String(a.uid)})});const d=await r.json();if(d.ok){accounts=accounts.filter(x=>String(x.uid)!==String(a.uid));render();}else{addLog("bad","accounts.json remove error",d.error||"unknown");}}catch(e){addLog("bad","accounts.json remove error",e.message);}}
+async function loadAccountsFromServer(){try{const r=await fetch("/api/gm/accounts");const d=await r.json();if(!d.ok)throw Error(d.error||"load failed");applyAccounts(d.accounts,d.name);}catch(e){accounts=[];render();$("fileInfo").textContent="accounts.json লোড হয়নি";$("configStatus").textContent="accounts.json error: "+e.message;}}
+$("auto").addEventListener("change",scheduler);
+$("start").addEventListener("click",()=>{paused=false;processQueue();});
+$("leaveAll").addEventListener("click",leaveAllNow);
+$("clearNow").addEventListener("click",()=>{if(confirm("সব JSON ফাইল (app.py folder-এর JSON, coupons, notices ও users বাদে) খালি হবে এবং teams/-এর team ফাইল delete হবে। নিশ্চিত?"))clearJson();});
+$("stop").addEventListener("click",()=>{paused=true;$("liveState").textContent="PAUSED";$("runStatus").textContent="Pause requested; current request will finish.";render();});
+$("hours").addEventListener("change",()=>{if($("auto").checked){$("configStatus").textContent="Hour setting updated.";processQueue();}});
+loadAccountsFromServer();
+render();
+</script><script>
+(function(){
+const $ = id => document.getElementById(id);
+const SQUAD_BOTS = 4, MAX_SQUADS = 13;
+let editingId = "";
+
+function fmtTime(sec){ if(!sec) return "—"; return new Date(sec*1000).toLocaleString(); }
+
+function alSizesText(mode, qty){
+  if(mode === "squad") return qty + " squad × 4 = " + (qty*4) + " bot";
+  const full = Math.floor(qty/SQUAD_BOTS), rest = qty % SQUAD_BOTS;
+  if(qty < SQUAD_BOTS) return qty + " bot" + (qty > 1 ? "s" : "") + " (1 squad)";
+  const parts = []; if(full) parts.push(full + " sq"); if(rest) parts.push(rest + " bot");
+  return parts.join(" + ");
+}
+
+function alPlan(){
+  const preset = $("al-preset").value;
+  let mode = "bot", qty;
+  if(preset === "custom"){
+    mode = $("al-mode").value;
+    qty = parseInt($("al-qty").value, 10);
+  } else {
+    qty = parseInt(preset, 10);
+  }
+  if(!Number.isFinite(qty) || qty < 1) return {error: "Amount কমপক্ষে 1 হতে হবে"};
+  if(mode === "squad" && qty > MAX_SQUADS) return {error: "Max " + MAX_SQUADS + " squad"};
+  if(mode === "bot" && qty > MAX_SQUADS*SQUAD_BOTS) return {error: "Max " + (MAX_SQUADS*SQUAD_BOTS) + " bot"};
+  return {mode, qty, text: alSizesText(mode, qty)};
+}
+
+function alInterval(){
+  const v = $("al-interval").value;
+  return v === "custom" ? parseFloat($("al-interval-custom").value) : parseFloat(v);
+}
+
+function refreshPlan(){
+  const p = alPlan();
+  $("al-plan").innerText = p.error ? p.error : ("Plan: " + p.text);
+  $("al-int-custom-wrap").style.display = $("al-interval").value === "custom" ? "" : "none";
+  $("al-custom-wrap").style.display = $("al-preset").value === "custom" ? "" : "none";
+}
+
+function setMsg(text, kind){
+  const m = $("al-msg"); m.innerText = text || ""; m.className = kind ? (kind === "err" ? "err" : "ok") : "";
+}
+
+function resetForm(){
+  editingId = "";
+  $("al-id").value = "";
+  $("al-clan").value = "";
+  $("al-region").value = "BD";
+  $("al-interval").value = "3";
+  $("al-preset").value = "4";
+  $("al-mode").value = "bot";
+  $("al-qty").value = "4";
+  $("al-save").innerText = "Add Auto Launch";
+  $("al-cancel").style.display = "none";
+  refreshPlan();
+}
+
+function loadIntoForm(j){
+  editingId = j.id;
+  $("al-id").value = j.id;
+  $("al-clan").value = j.clan_id;
+  $("al-region").value = j.region;
+  const presetFits = j.mode === "bot" && [1,2,3,4].includes(j.qty);
+  const knownInterval = [1,2,3,4,6,8,12,24].includes(Number(j.interval_hours));
+  if(knownInterval){ $("al-interval").value = String(j.interval_hours); }
+  else { $("al-interval").value = "custom"; $("al-interval-custom").value = j.interval_hours; }
+  if(presetFits){ $("al-preset").value = String(j.qty); }
+  else { $("al-preset").value = "custom"; $("al-mode").value = j.mode; $("al-qty").value = j.qty; }
+  $("al-save").innerText = "Save Changes";
+  $("al-cancel").style.display = "";
+  refreshPlan();
+  setMsg("Edit করছেন: " + j.clan_id + " · " + j.region, "");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+async function postJson(url, body){
+  let r, text;
+  try{
+    r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+    text = await r.text();
+  }catch(e){ throw new Error("network: " + e.message); }
+  let d = null;
+  try{ d = JSON.parse(text); }catch(e){}
+  if(!d){
+    const snippet = (text || "").replace(/\s+/g," ").slice(0,120);
+    throw new Error("HTTP " + r.status + " · server JSON পাঠায়নি" + (snippet ? ": " + snippet : "") + " (app.py restart দিন)");
+  }
+  if(!r.ok || !d.ok) throw new Error(d.error || ("HTTP " + r.status));
+  return d;
+}
+
+async function saveJob(){
+  const clan = $("al-clan").value.trim();
+  if(!clan){ setMsg("Clan ID দিন", "err"); return; }
+  const p = alPlan();
+  if(p.error){ setMsg(p.error, "err"); return; }
+  const interval = alInterval();
+  if(!Number.isFinite(interval) || interval < 0.25 || interval > 168){ setMsg("Interval 0.25–168 ঘণ্টা হতে হবে", "err"); return; }
+  const body = {
+    id: editingId, clan_id: clan, region: $("al-region").value,
+    interval_hours: interval, mode: p.mode, qty: p.qty, enabled: true
+  };
+  $("al-save").disabled = true;
+  try{
+    await postJson("/api/gm/auto-launch/save", body);
+    setMsg(editingId ? "Auto launch আপডেট হয়েছে" : "Auto launch যোগ হয়েছে", "ok");
+    resetForm();
+    await loadList();
+  }catch(e){ setMsg("Save failed: " + e.message, "err"); }
+  finally{ $("al-save").disabled = false; }
+}
+
+function btn(label, onClick, cls){
+  const b = document.createElement("button");
+  b.type = "button"; b.innerText = label;
+  if(cls) b.className = cls;
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+function renderList(jobs){
+  const box = $("al-list");
+  box.innerHTML = "";
+  if(!jobs.length){ box.innerHTML = '<div class="empty">কোনো auto launch নেই।</div>'; return; }
+  jobs.forEach(j => {
+    const card = document.createElement("div"); card.className = "al-job";
+    const head = document.createElement("div"); head.className = "al-head";
+    const title = document.createElement("span"); title.innerText = "Clan " + j.clan_id + " · " + j.region;
+    const pill = document.createElement("span"); pill.className = "al-pill " + (j.enabled ? "on" : "off");
+    pill.innerText = j.enabled ? "ON" : "OFF";
+    head.append(title, pill);
+    const meta = document.createElement("div"); meta.className = "al-meta";
+    meta.innerText = alSizesText(j.mode, j.qty) + " · প্রতি " + j.interval_hours + " ঘণ্টা\n"
+      + "Next: " + fmtTime(j.next_run) + "\n"
+      + "Last: " + fmtTime(j.last_run) + " · " + (j.last_status || "—");
+    meta.style.whiteSpace = "pre-line";
+    const acts = document.createElement("div"); acts.className = "al-actions";
+    acts.append(
+      btn("Edit", () => loadIntoForm(j), "secondary"),
+      btn(j.enabled ? "Turn Off" : "Turn On", async () => {
+        try{ await postJson("/api/gm/auto-launch/toggle", {id: j.id, enabled: !j.enabled}); await loadList(); }
+        catch(e){ setMsg("Toggle failed: " + e.message, "err"); }
+      }, "secondary"),
+      btn("Remove", async () => {
+        if(!confirm("Clan " + j.clan_id + " এর auto launch মুছবেন?")) return;
+        try{ await postJson("/api/gm/auto-launch/delete", {id: j.id}); if(editingId === j.id) resetForm(); await loadList(); }
+        catch(e){ setMsg("Remove failed: " + e.message, "err"); }
+      }, "secondary")
+    );
+    card.append(head, meta, acts);
+    box.appendChild(card);
+  });
+}
+
+async function loadList(){
+  try{
+    const r = await fetch("/api/gm/auto-launch");
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error || "load failed");
+    renderList(d.jobs || []);
+  }catch(e){ setMsg("List load failed: " + e.message, "err"); }
+}
+
+$("al-preset").addEventListener("change", refreshPlan);
+$("al-interval").addEventListener("change", refreshPlan);
+$("al-mode").addEventListener("change", refreshPlan);
+$("al-qty").addEventListener("input", refreshPlan);
+$("al-interval-custom").addEventListener("input", refreshPlan);
+$("al-save").addEventListener("click", saveJob);
+$("al-cancel").addEventListener("click", () => { resetForm(); setMsg("", ""); });
+
+refreshPlan();
+loadList();
+setInterval(loadList, 15000);
+})();
+</script>
+</body></html>
