@@ -1,0 +1,22 @@
+[
+  {
+    "clan_id": "3068892307",
+    "region": "BD",
+    "interval_hours": 3.0,
+    "mode": "squad",
+    "qty": 5,
+    "sizes": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "enabled": true,
+    "id": "fa654dde34",
+    "created_at": 1798271768.190308,
+    "next_run": 1798293805.3181942,
+    "last_run": 1798283005.3936994,
+    "last_status": "running"
+  }
+]
